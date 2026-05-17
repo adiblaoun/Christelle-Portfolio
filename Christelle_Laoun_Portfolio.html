@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christelle Laoun | Marketing & Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1a2744;
+      --navy-light: #223060;
+      --gold: #D4AF37;
+      --gold-light: #e8c84a;
+      --white: #ffffff;
+      --gray-bg: #f8f9fa;
+      --gray-mid: #e9ecef;
+      --gray-text: #6c757d;
+      --dark-text: #1a1a2e;
+      --body-text: #343a40;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: var(--body-text);
+      background-color: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ======= NAV ======= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ======= HERO ======= */
+    #home {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f1b38 55%, #1e3a5f 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 100px 2rem 90px;
+      text-align: center;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-uni {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      opacity: 0.9;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      color: rgba(255,255,255,0.88);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1.8rem auto 0;
+    }
+
+    /* ======= SECTION BASE ======= */
+    .section {
+      padding: 72px 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-alt {
+      background-color: var(--gray-bg);
+      padding: 72px 2rem;
+    }
+
+    .section-alt .section {
+      padding: 0;
+    }
+
+    .section-alt-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .heading-bar {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ======= ABOUT ======= */
+    #about .card {
+      background: var(--white);
+      border: 1px solid var(--gray-mid);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #about .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    #about .card p {
+      font-size: 0.97rem;
+      color: var(--body-text);
+      line-height: 1.8;
+    }
+
+    /* ======= EXPERIENCE ======= */
+    .exp-card {
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--gray-mid);
+      padding: 2rem 2.2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .exp-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    .exp-org {
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exp-bullets li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--body-text);
+      line-height: 1.7;
+    }
+
+    .exp-bullets li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* ======= SKILLS ======= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .skills-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.38rem 0.9rem;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      cursor: default;
+    }
+
+    .tag:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .tag.soft {
+      background: transparent;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+    }
+
+    .tag.soft:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ======= PROFESSIONAL DEVELOPMENT ======= */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .dev-card {
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--gray-mid);
+      padding: 1.5rem 1.8rem;
+    }
+
+    .dev-card h3 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .dev-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .dev-list li {
+      font-size: 0.91rem;
+      color: var(--body-text);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dev-list li .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--navy);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cert-status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 10px;
+      margin-left: auto;
+    }
+
+    .cert-status.inprogress {
+      background: rgba(212,175,55,0.15);
+      color: #a08920;
+    }
+
+    .cert-status.planned {
+      background: rgba(26,39,68,0.1);
+      color: var(--navy);
+    }
+
+    /* ======= GOALS ======= */
+    #goals .goals-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f1b38 100%);
+      border-radius: 12px;
+      padding: 2.5rem 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #goals .goals-box::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      line-height: 1;
+      color: rgba(212,175,55,0.12);
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      pointer-events: none;
+    }
+
+    #goals .goals-box p {
+      font-size: 1.02rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.85;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ======= EDUCATION ======= */
+    .edu-card {
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--gray-mid);
+      padding: 2rem 2.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .edu-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .edu-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--gold);
+    }
+
+    .edu-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-body .degree {
+      font-size: 0.92rem;
+      color: var(--body-text);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-body .year {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+      font-weight: 500;
+    }
+
+    /* ======= CONTACT ======= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--gray-mid);
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(26,39,68,0.1);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.8rem;
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold);
+    }
+
+    .contact-card .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-card .value {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .contact-card a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .contact-card a:hover {
+      color: var(--gold);
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+      }
+
+      .skills-grid,
+      .dev-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .exp-header {
+        flex-direction: column;
+      }
+
+      .edu-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #goals .goals-box {
+        padding: 2rem 1.8rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-brand {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 0.75rem;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">CL</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Portfolio</div>
+      <h1 class="hero-name">Christelle Laoun</h1>
+      <p class="hero-title">Marketing Student &amp; Event Management Professional</p>
+      <p class="hero-uni">Notre Dame University &mdash; Lebanon</p>
+      <p class="hero-tagline">Marketing that moves people. Events that stay with them.</p>
+      <div class="hero-divider"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section">
+      <p class="section-label">About Me</p>
+      <h2 class="section-heading">Who I Am</h2>
+      <div class="heading-bar"></div>
+
+      <div class="card">
+        <h3>Career Summary</h3>
+        <p>
+          I am a marketing student at Notre Dame University with real, hands-on experience running events for children and summer camps. I know what it takes to execute from the ground up: the planning, the chaos, the moments that make it worth it. My academic foundation in marketing strategy and consumer behavior pairs with a practical understanding of how people respond to experiences, not just messages. I am building a career at the intersection of brand storytelling and live engagement, where the work connects with people in a genuine way.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Professional Philosophy</h3>
+        <p>
+          Marketing, at its core, is about people. Not clicks, not impressions, not reach metrics. The campaigns and events that actually work are the ones that make someone feel something. My approach starts there: understand the audience first, then build backwards to the strategy. Whether that is a 50-kid summer program or a brand activation, the principle is the same. Create something real, and the results follow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <div class="section-alt">
+    <section id="experience">
+      <div class="section-alt-inner">
+        <p class="section-label">Work Experience</p>
+        <h2 class="section-heading">What I Have Done</h2>
+        <div class="heading-bar"></div>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-title">Event Coordinator</div>
+            <div class="exp-badge">Children &amp; Camps</div>
+          </div>
+          <div class="exp-org">Children's Events &amp; Summer Camp Programs &bull; Lebanon</div>
+          <ul class="exp-bullets">
+            <li>Planned and managed end-to-end event logistics for children's programs and summer camps, covering scheduling, vendor coordination, activity design, and day-of operations for groups of 30 to 100+ participants.</li>
+            <li>Developed age-appropriate activity programs that kept children engaged throughout full-day sessions, balancing structured learning with fun, and adapting in real time when things did not go to plan.</li>
+            <li>Served as the primary contact for parents and staff across multiple events, managing communication before, during, and after each session to ensure a smooth, professional experience for families and the organizing team alike.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section">
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-heading">Skills</h2>
+      <div class="heading-bar"></div>
+
+      <div class="skills-grid">
+        <div class="skills-col">
+          <h3>Marketing &amp; Tools</h3>
+          <div class="tag-group">
+            <span class="tag">Social Media Marketing</span>
+            <span class="tag">Content Creation</span>
+            <span class="tag">Event Planning</span>
+            <span class="tag">Brand Strategy</span>
+            <span class="tag">Market Research</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Google Analytics</span>
+          </div>
+        </div>
+        <div class="skills-col">
+          <h3>Soft Skills</h3>
+          <div class="tag-group">
+            <span class="tag soft">Leadership</span>
+            <span class="tag soft">Communication</span>
+            <span class="tag soft">Creativity</span>
+            <span class="tag soft">Problem Solving</span>
+            <span class="tag soft">Team Coordination</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL DEVELOPMENT -->
+  <div class="section-alt">
+    <section id="development">
+      <div class="section-alt-inner">
+        <p class="section-label">Growth</p>
+        <h2 class="section-heading">Professional Development</h2>
+        <div class="heading-bar"></div>
+
+        <div class="dev-grid">
+          <div class="dev-card">
+            <h3>NDU Coursework</h3>
+            <ul class="dev-list">
+              <li><span class="dot"></span>Marketing Strategy</li>
+              <li><span class="dot"></span>Consumer Behavior</li>
+              <li><span class="dot"></span>Digital Marketing</li>
+              <li><span class="dot"></span>Brand Management</li>
+              <li><span class="dot"></span>Business Communication</li>
+            </ul>
+          </div>
+          <div class="dev-card">
+            <h3>Certifications</h3>
+            <ul class="dev-list">
+              <li>
+                <span class="dot"></span>
+                Google Digital Marketing Fundamentals
+                <span class="cert-status inprogress">In Progress</span>
+              </li>
+              <li>
+                <span class="dot"></span>
+                HubSpot Content Marketing
+                <span class="cert-status planned">Planned</span>
+              </li>
+              <li>
+                <span class="dot"></span>
+                Meta Social Media Marketing
+                <span class="cert-status planned">Planned</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <div class="section">
+      <p class="section-label">Looking Ahead</p>
+      <h2 class="section-heading">Career Goals</h2>
+      <div class="heading-bar"></div>
+
+      <div class="goals-box">
+        <p>
+          My goal is to work in brand management or experiential marketing, in roles that sit at the crossroads of digital strategy and real-world events. I want to be part of the work that makes a brand feel alive outside of a screen. Long term, I want to build campaigns that connect brands to communities in a way that is specific, culturally aware, and built to last. Lebanon and the broader region have room for that kind of work, and I intend to be part of building it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <div class="section-alt">
+    <section id="education">
+      <div class="section-alt-inner">
+        <p class="section-label">Education</p>
+        <h2 class="section-heading">Academic Background</h2>
+        <div class="heading-bar"></div>
+
+        <div class="edu-card">
+          <div class="edu-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 8.99L12 17l7-4.01V18c0 1.1-3.13 3-7 3s-7-1.9-7-3v-6.01z"/>
+            </svg>
+          </div>
+          <div class="edu-body">
+            <h3>Notre Dame University (NDU)</h3>
+            <p class="degree">Bachelor of Business Administration, Marketing</p>
+            <p class="year">Expected Graduation: Spring 2028</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-heading">Contact</h2>
+      <div class="heading-bar"></div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:christellelaoun07@gmail.com">christellelaoun07@gmail.com</a></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="label">Location</div>
+          <div class="value">Mtaileb, Lebanon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Christelle Laoun</span> &nbsp;&bull;&nbsp; Marketing Student &amp; Event Professional &nbsp;&bull;&nbsp; &copy; 2026
+  </footer>
+
+</body>
+</html>
